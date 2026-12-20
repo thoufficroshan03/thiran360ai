@@ -8,7 +8,6 @@ npm run dev          # http://localhost:5173
 npm run build        # production files in dist/
 npm run preview      # test the production build locally
 ```
-Deploying to AWS EC2: see [docs/DEPLOY_EC2.md](docs/DEPLOY_EC2.md).
 
 ## How the scroll experience works
 - **One 3D scene for the whole page** (`src/canvas/Experience.jsx`). The glowing core moves, scales, changes colour and spins as you pass each section. Positions are the `STOPS` list at the top of that file — edit it to change the choreography.
