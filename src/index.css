@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-rgb: 232 243 255;
+  --accent-rgb: 37 99 235;
+  --accent2-rgb: 13 148 136;
+}
+
+html,
+body {
+  background-color: rgb(var(--bg-rgb));
+  color: #1a1233;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.65s ease;
+}
+
+/* Smooth scrolling is handled by Lenis; do not add scroll-behavior here. */
+
+.font-display {
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+}
+h1,
+h2 {
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Lightweight crisp frosted surface: smaller blur radius keeps scroll 60fps across all devices */
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(26, 18, 51, 0.08);
+  box-shadow: 0 10px 32px -18px rgba(26, 18, 51, 0.22);
+}
+.glass-hover {
+  transition: box-shadow 0.28s ease, transform 0.28s ease;
+}
+.glass-hover:hover {
+  box-shadow: 0 20px 44px -16px rgb(var(--accent-rgb) / 0.45);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, rgb(var(--accent-rgb)), rgb(var(--accent2-rgb)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Bold 3D extruded lettering — optimized to 5 clean layers for smooth scroll rasterization */
+.extrude {
+  color: #ffffff;
+  text-shadow:
+    1px 1px 0 rgb(var(--accent-rgb)),
+    3px 3px 0 rgb(var(--accent-rgb)),
+    5px 5px 0 rgb(var(--accent-rgb)),
+    7px 7px 0 rgb(var(--accent-rgb)),
+    10px 12px 22px rgba(26, 18, 51, 0.2);
+}
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(var(--accent-rgb));
+}
+
+/* Product cards: clean white surface with crisp image, subtle lift + colour border glow on hover */
+.pcard {
+  background: #ffffff;
+  color: #1a1233;
+  border: 1px solid rgba(26, 18, 51, 0.07);
+  box-shadow: 0 12px 34px -20px rgba(26, 18, 51, 0.22);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.pcard:hover,
+.pcard:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--c);
+  box-shadow: 0 24px 48px -18px var(--c);
+}
+
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: #1a1233;
+  color: #fff;
+  padding: 0.8rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.btn-ink:hover {
+  background: rgb(var(--accent-rgb));
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 40s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 80;
+  border-radius: 0.75rem;
+  background: #1a1233;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+:focus-visible {
+  outline: 2px solid rgb(var(--accent-rgb));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-scrollcue {
+    animation: none;
+  }
+}
